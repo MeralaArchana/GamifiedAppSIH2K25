@@ -1,0 +1,181 @@
+/* Background Image */
+.landing-page {
+  position: relative;
+  min-height: 100vh;
+  background: url('./cute-little-kids-boys-girls-600nw-2426509835.webp') center center / cover no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem;
+  overflow-x: hidden;
+  transition: filter 0.5s ease;
+}
+
+/* Brighten background on hover */
+.landing-page:hover {
+  filter: brightness(1.05);
+}
+
+/* Make background subtle overlay */
+.landing-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 0;
+}
+
+/* Floating emojis (top corner) */
+.animated-bg {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+}
+
+.animated-bg span {
+  display: inline-block;
+  font-size: 2rem;
+  margin: 0.3rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Random Floating Emojis Across Page */
+.floating-emoji {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: drift 12s linear infinite;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+/* Position random floating emojis */
+.floating-emoji:nth-child(1) { top: 10%; left: 5%; animation-duration: 14s; }
+.floating-emoji:nth-child(2) { top: 30%; left: 90%; animation-duration: 18s; }
+.floating-emoji:nth-child(3) { top: 60%; left: 20%; animation-duration: 12s; }
+.floating-emoji:nth-child(4) { top: 80%; left: 70%; animation-duration: 16s; }
+.floating-emoji:nth-child(5) { top: 50%; left: 40%; animation-duration: 20s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes drift {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  50% { transform: translateY(-50px) rotate(20deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(-20deg); opacity: 0.8; }
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 5rem;
+}
+
+.title {
+  font-size: 3rem;
+  color: #2c3e50;
+}
+
+.title.glow {
+  text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 30px #ffcc00;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #34495e;
+  margin: 1rem 0;
+}
+
+.subtitle .highlight {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.btn {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn.bounce {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Features Grid */
+.features {
+  position: relative;
+  z-index: 2;
+  margin: 5rem 0 2rem 0;
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: linear-gradient(135deg, #ffffff, #f9f9f9);
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+  cursor: pointer;
+}
+
+/* Colorful cards with gradients */
+.card:nth-child(1) { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+.card:nth-child(2) { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+.card:nth-child(3) { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+.card:nth-child(4) { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+.card:nth-child(5) { background: linear-gradient(135deg, #fccb90, #d57eeb); }
+.card:nth-child(6) { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+
+.card:hover {
+  transform: translateY(-12px) scale(1.05) rotate(-1deg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card .emoji {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: rgba(39, 174, 96, 0.9);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.footer b {
+  color: #f1c40f;
+}
